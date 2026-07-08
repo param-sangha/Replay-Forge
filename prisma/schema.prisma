@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+
+  projects Project[]
+}
+
+model Project {
+  id        String   @id @default(uuid())
+  name      String
+  targetUrl String
+  headers   Json?
+  userId    String
+  createdAt DateTime @default(now())
+
+  user     User              @relation(fields: [userId], references: [id])
+  requests CapturedRequest[]
+}
+
+model CapturedRequest {
+  id             String   @id @default(uuid())
+  projectId      String
+  method         String
+  path           String
+  headers        Json
+  body           Json?
+  statusCode     Int
+  responseBody   Json?
+  responseTimeMs Int
+  createdAt      DateTime @default(now())
+
+  project Project        @relation(fields: [projectId], references: [id])
+  replays ReplayResult[]
+}
+
+model ReplayResult {
+  id             String   @id @default(uuid())
+  requestId      String
+  targetUrl      String
+  statusCode     Int?
+  responseBody   Json?
+  responseTimeMs Int?
+  diffReport     Json?
+  status         String
+  createdAt      DateTime @default(now())
+
+  request CapturedRequest @relation(fields: [requestId], references: [id])
+}
