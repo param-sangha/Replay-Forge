@@ -68,7 +68,7 @@ export const replayWorker = new Worker<ReplayJobData>(
   "replay-queue",
   processReplayJob,
   {
-    connection: redisConnection,
+    connection: redisConnection as any,
     concurrency: 5,
   },
 );

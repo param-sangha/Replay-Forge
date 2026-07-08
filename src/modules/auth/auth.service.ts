@@ -57,10 +57,10 @@ export class AuthService {
   private generateTokens(payload: JwtPayload): AuthTokens {
     const accessToken = jwt.sign(payload, env.jwtAccessSecret, {
       expiresIn: env.accessTokenExpiry,
-    });
+    } as jwt.SignOptions);
     const refreshToken = jwt.sign(payload, env.jwtRefreshSecret, {
       expiresIn: env.refreshTokenExpiry,
-    });
+    } as jwt.SignOptions);
 
     return { accessToken, refreshToken };
   }

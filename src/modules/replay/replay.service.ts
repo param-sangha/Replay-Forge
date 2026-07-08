@@ -14,7 +14,7 @@ export class ReplayService {
       replayResultId: pending.id,
       requestId,
       targetUrl,
-    });
+    } satisfies Record<string, unknown>);
 
     return pending;
   }
